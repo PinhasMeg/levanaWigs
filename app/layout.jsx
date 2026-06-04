@@ -1,14 +1,30 @@
+import { Cormorant_Garamond, Open_Sans } from "next/font/google";
 import "./globals.css";
 
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-open-sans"
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-cormorant"
+});
+
 export const metadata = {
-  title: "LevanaWigs | Perruques premium & formations",
+  title: "Levana Wigs | Perruques premium & formations",
   description:
-    "LevanaWigs propose des perruques premium, des modeles modernes et une formation en ligne pour apprendre la pose et l'entretien."
+    "Levana Wigs propose des perruques premium, des modeles modernes, reparation et formation en ligne.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png"
+  }
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${openSans.variable} ${cormorant.variable}`}>
       <body>{children}</body>
     </html>
   );

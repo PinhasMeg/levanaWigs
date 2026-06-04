@@ -113,6 +113,65 @@ const products = [
   }
 ];
 
+const tariffCategories = [
+  {
+    title: "Reparation",
+    items: [
+      { label: "BB HAIR", price: "sur devis", suffix: "(en fonction de l'implantation)" },
+      { label: "Highlight", price: "100€" },
+      { label: "Resserage du lace", price: "70€" },
+      { label: "Retrait de volume", price: "14€", suffix: "la rangee" },
+      { label: "Resserrage du bonnet", price: "120€" },
+      { label: "Extension du lace", price: "300€" },
+      { label: "Lace dechirer", price: "sur devis", suffix: "(en fonction du trou)" },
+      { label: "Coupe du lace", price: "20€" },
+      { label: "Ajout de fond de soie", price: "40€" },
+      { label: "Remplissage du lace", price: "sur devis" },
+      {
+        label: "Restructuration de la raie",
+        price: "170€",
+        suffix: "(nettoyage + remplissage)"
+      },
+      { label: "Raie degarnie", price: "sur devis" }
+    ]
+  },
+  {
+    title: "Les transformations",
+    items: [
+      { label: "Transformation en chapeau", price: "110€" },
+      { label: "Transformation en bandeau", price: "200€" },
+      { label: "Transformation en front lace", price: "690€" }
+    ]
+  },
+  {
+    title: "L'entretien",
+    items: [
+      { label: "Lavage: courte et mi longue", price: "30€", suffix: "/ Longue 35€" },
+      {
+        label: "Masque Booster",
+        price: "10€",
+        suffix: "(ajout de 10€ pour beach wavy)"
+      }
+    ]
+  },
+  {
+    title: "Couleurs",
+    items: [
+      { label: "Patine", price: "80€" },
+      { label: "Foncer les racines: courte", price: "70€", suffix: "/ Longue 90€" },
+      { label: "Foncer une perruque : courte", price: "80€", suffix: "/ Longue 100€" },
+      { label: "Ombre et balayage", price: "sur devis" },
+      { label: "Coupe", price: "80€" }
+    ]
+  }
+];
+
+const contactInfo = {
+  phone: "+33 6 00 00 00 00",
+  phoneLink: "+33600000000",
+  city: "Paris, France"
+};
+
 const galleryImages = [
   {
     src: "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-xxlarge.jpg",
@@ -237,8 +296,9 @@ export default function Home() {
     <>
       <header className="site-header">
         <nav className="navbar" aria-label="Navigation principale">
-          <a className="logo" href="#accueil" aria-label="Accueil LevanaWigs">
-            <span>Levana</span>Wigs
+          <a className="logo" href="#accueil" aria-label="Accueil Levana Wigs">
+            <span className="logo-title">Levana Wigs</span>
+            <span className="logo-tagline">Hair repair</span>
           </a>
           <button
             className="menu-toggle"
@@ -252,9 +312,19 @@ export default function Home() {
             <span />
           </button>
           <div className={`nav-links ${isMenuOpen ? "open" : ""}`}>
-            {["photos", "modeles", "formation", "contact"].map((section) => (
-              <a key={section} href={`#${section}`} onClick={() => setIsMenuOpen(false)}>
-                {section.charAt(0).toUpperCase() + section.slice(1)}
+            {[
+              { id: "photos", label: "Photos" },
+              { id: "modeles", label: "Modeles" },
+              { id: "reparation", label: "Reparation" },
+              { id: "formation", label: "Formation" },
+              { id: "contact", label: "Contact" }
+            ].map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {section.label}
               </a>
             ))}
           </div>
@@ -312,8 +382,8 @@ export default function Home() {
             <h2>Une boutique pensee pour acheter, apprendre et briller.</h2>
           </div>
           <p>
-            Un design pro, un catalogue clair, un panier simple et des formations accessibles en
-            ligne pour accompagner chaque cliente du choix a l&apos;entretien.
+            Un design pro, un catalogue clair, un service de reparation expert et des formations
+            accessibles en ligne pour accompagner chaque cliente du choix a l&apos;entretien.
           </p>
         </section>
 
@@ -326,9 +396,14 @@ export default function Home() {
               premium.
             </p>
           </div>
-          <div className="photo-grid">
-            {galleryImages.map((image) => (
-              <img key={image.src} src={image.src} alt={image.alt} />
+          <div className="photo-mosaic" aria-label="Galerie inspiration">
+            {galleryImages.map((image, index) => (
+              <figure key={image.src} className={`photo-tile photo-tile-${index + 1}`}>
+                <div className="photo-frame">
+                  <img src={image.src} alt={image.alt} loading={index === 0 ? "eager" : "lazy"} />
+                </div>
+                {index === 0 ? <span className="photo-tag">Look du moment</span> : null}
+              </figure>
             ))}
           </div>
         </section>
@@ -339,6 +414,7 @@ export default function Home() {
             <h2>Nos perruques incontournables</h2>
             <p>Choisissez votre modele favori et ajoutez-le au panier en un clic.</p>
           </div>
+          <p className="carousel-hint">Glissez sur le cote pour parcourir les modeles</p>
           <div className="product-grid" aria-live="polite">
             {products
               .filter((product) => product.id !== "levana-academy")
@@ -356,7 +432,9 @@ export default function Home() {
                     }
                   }}
                 >
-                  <img src={product.image} alt={product.name} />
+                  <div className="product-media">
+                    <img src={product.image} alt={product.name} />
+                  </div>
                   <div className="product-info">
                     <div className="product-top">
                       <h3>{product.name}</h3>
@@ -431,6 +509,79 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section repair-section" id="reparation">
+          <div className="repair-header section-heading">
+            <p className="eyebrow">Reparation & soins</p>
+            <h2>Une prise en charge expert pour sublimer vos perruques</h2>
+            <p>
+              Reparation, transformations, entretien et couleurs — des prestations premium
+              realisees avec soin pour prolonger la vie de vos perruques.
+            </p>
+          </div>
+
+          <div className="repair-categories">
+            <article className="repair-category-card repair-category-card-wide">
+              <div className="repair-category-head">
+                <span className="repair-category-index">01</span>
+                <h3>{tariffCategories[0].title}</h3>
+              </div>
+              <ul className="repair-menu repair-menu-columns">
+                {tariffCategories[0].items.map((item) => (
+                  <li key={item.label}>
+                    <div className="repair-menu-info">
+                      <span>{item.label}</span>
+                      {item.suffix ? <small>{item.suffix}</small> : null}
+                    </div>
+                    <strong>{item.price}</strong>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <div className="repair-categories-row">
+              {tariffCategories.slice(1).map((category, index) => (
+                <article className="repair-category-card" key={category.title}>
+                  <div className="repair-category-head">
+                    <span className="repair-category-index">
+                      {String(index + 2).padStart(2, "0")}
+                    </span>
+                    <h3>{category.title}</h3>
+                  </div>
+                  <ul className="repair-menu">
+                    {category.items.map((item) => (
+                      <li key={item.label}>
+                        <div className="repair-menu-info">
+                          <span>{item.label}</span>
+                          {item.suffix ? <small>{item.suffix}</small> : null}
+                        </div>
+                        <strong>{item.price}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="repair-footer">
+            <div>
+              <p className="repair-footer-title">Besoin d&apos;un devis personnalise ?</p>
+              <p>
+                Certaines prestations sont sur devis selon l&apos;etat de la perruque. Contactez-nous
+                pour une estimation rapide.
+              </p>
+            </div>
+            <a
+              className="primary-link"
+              href="https://wa.me/33000000000?text=Bonjour%20LevanaWigs%2C%20je%20souhaite%20un%20devis%20reparation."
+              target="_blank"
+              rel="noreferrer"
+            >
+              Demander un devis
+            </a>
+          </div>
+        </section>
+
         <section className="section checkout-preview">
           <div>
             <p className="eyebrow">Paiement en ligne</p>
@@ -450,6 +601,16 @@ export default function Home() {
             <p className="eyebrow">Contact</p>
             <h2>Besoin d&apos;un conseil avant achat ?</h2>
             <p>Envoyez un message pour recevoir une recommandation personnalisee.</p>
+            <div className="contact-details">
+              <a className="contact-detail" href={`tel:${contactInfo.phoneLink}`}>
+                <span>Telephone</span>
+                <strong>{contactInfo.phone}</strong>
+              </a>
+              <div className="contact-detail">
+                <span>Ville</span>
+                <strong>{contactInfo.city}</strong>
+              </div>
+            </div>
           </div>
           <form className="contact-form" onSubmit={handleContact}>
             <label>
@@ -459,6 +620,14 @@ export default function Home() {
             <label>
               Email
               <input type="email" name="email" placeholder="vous@email.com" required />
+            </label>
+            <label>
+              Telephone
+              <input type="tel" name="phone" placeholder="+33 6 00 00 00 00" required />
+            </label>
+            <label>
+              Ville
+              <input type="text" name="city" placeholder="Votre ville" required />
             </label>
             <label>
               Message
@@ -673,8 +842,9 @@ export default function Home() {
       </a>
 
       <footer className="footer">
-        <a className="logo" href="#accueil">
-          <span>Levana</span>Wigs
+        <a className="logo logo--footer" href="#accueil" aria-label="Accueil Levana Wigs">
+          <span className="logo-title">Levana Wigs</span>
+          <span className="logo-tagline">Hair repair</span>
         </a>
         <p>&copy; 2026 LevanaWigs. Perruques premium, modeles tendance et formations en ligne.</p>
       </footer>
