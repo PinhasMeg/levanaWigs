@@ -1,4 +1,5 @@
 import { Cormorant_Garamond, Open_Sans } from "next/font/google";
+import CookieConsent from "./components/cookie-consent";
 import "./globals.css";
 
 const openSans = Open_Sans({
@@ -30,7 +31,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://images.pixieset.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }

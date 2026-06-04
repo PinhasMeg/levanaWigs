@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import OptimizedImage from "./components/optimized-image";
+import SiteFooter from "./components/site-footer";
 import { pixiesetSize } from "./utils/pixieset";
 
 const products = [
@@ -428,9 +429,9 @@ export default function Home() {
                     alt={image.alt}
                     fill
                     priority={index < 2}
-                    sizes="(max-width: 920px) 72vw, 50vw"
+                    sizes="(max-width: 920px) 72vw, 580px"
                     fit="contain"
-                    displaySize="medium"
+                    displaySize="large"
                   />
                 </div>
                 {index === 0 ? <span className="photo-tag">Look du moment</span> : null}
@@ -912,13 +913,7 @@ export default function Home() {
         <span>WhatsApp</span>
       </a>
 
-      <footer className="footer">
-        <a className="logo logo--footer" href="#accueil" aria-label="Accueil Levana Wigs">
-          <span className="logo-title">Levana Wigs</span>
-          <span className="logo-tagline">Hair repair</span>
-        </a>
-        <p>&copy; 2026 LevanaWigs. Perruques premium, modeles tendance et formations en ligne.</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
