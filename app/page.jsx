@@ -1,18 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import OptimizedImage from "./components/optimized-image";
+import { pixiesetSize } from "./utils/pixieset";
 
 const products = [
   {
     id: "perruque-blonde-1",
     name: "Perruque blonde 1",
     price: 189,
-    image: "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/6810604783ad10a2e5c5dba2335953dc-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/dfceb19ba883e9568bfbe0d4cccae2a1-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/21e629f1a326bcbf53c551444a236db5-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-large.jpg",
+      "https://images.pixieset.com/986039701/6810604783ad10a2e5c5dba2335953dc-large.jpg",
+      "https://images.pixieset.com/986039701/dfceb19ba883e9568bfbe0d4cccae2a1-large.jpg",
+      "https://images.pixieset.com/986039701/21e629f1a326bcbf53c551444a236db5-large.jpg"
     ],
     description: "Blond lumineux, finition feminine et style premium pour un rendu elegant."
   },
@@ -20,12 +22,12 @@ const products = [
     id: "perruque-brune-courte",
     name: "Perruque brune courte",
     price: 129,
-    image: "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/6846ee3a8a4d9ae7ed4b92d39eabb1db-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/afb0f90bdcb309c2b809ae5863b734e4-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/3449a771b2f120a2249115740c321ac9-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-large.jpg",
+      "https://images.pixieset.com/986039701/6846ee3a8a4d9ae7ed4b92d39eabb1db-large.jpg",
+      "https://images.pixieset.com/986039701/afb0f90bdcb309c2b809ae5863b734e4-large.jpg",
+      "https://images.pixieset.com/986039701/3449a771b2f120a2249115740c321ac9-large.jpg"
     ],
     description: "Coupe courte brune, naturelle, chic et facile a porter au quotidien."
   },
@@ -33,12 +35,12 @@ const products = [
     id: "perruque-courte-miel",
     name: "Perruque courte miel",
     price: 169,
-    image: "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/f4a76459079b06c70d2c2d71227bd4d9-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/b0d476928c6cd3f80c42a34edba1911b-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/196d3ab5fafb679303b30a5b7e4118b1-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-large.jpg",
+      "https://images.pixieset.com/986039701/f4a76459079b06c70d2c2d71227bd4d9-large.jpg",
+      "https://images.pixieset.com/986039701/b0d476928c6cd3f80c42a34edba1911b-large.jpg",
+      "https://images.pixieset.com/986039701/196d3ab5fafb679303b30a5b7e4118b1-large.jpg"
     ],
     description: "Nuance miel douce, coupe courte moderne et effet lumineux."
   },
@@ -46,12 +48,12 @@ const products = [
     id: "perruque-courte-rousse",
     name: "Perruque courte rousse",
     price: 169,
-    image: "https://images.pixieset.com/986039701/2432b3d6f4fb6e9473847aa0c6921dd3-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/2432b3d6f4fb6e9473847aa0c6921dd3-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/2432b3d6f4fb6e9473847aa0c6921dd3-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/1e0b6ee2469f804f3a3f9a7ea31e5a5a-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/aec16fa11e2e4eb6ad7a80b724bba960-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/93324b89b30ac60cfc2424c33fd9ec84-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/2432b3d6f4fb6e9473847aa0c6921dd3-large.jpg",
+      "https://images.pixieset.com/986039701/1e0b6ee2469f804f3a3f9a7ea31e5a5a-large.jpg",
+      "https://images.pixieset.com/986039701/aec16fa11e2e4eb6ad7a80b724bba960-large.jpg",
+      "https://images.pixieset.com/986039701/93324b89b30ac60cfc2424c33fd9ec84-large.jpg"
     ],
     description: "Roux intense, coupe courte stylée et presence forte pour un look tendance."
   },
@@ -59,12 +61,12 @@ const products = [
     id: "perruque-rousse-intense",
     name: "Perruque rousse intense",
     price: 179,
-    image: "https://images.pixieset.com/986039701/5d859618fb0259db8a4fbedb125735d8-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/5d859618fb0259db8a4fbedb125735d8-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/5d859618fb0259db8a4fbedb125735d8-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/8af97ceec6bbb7be278bcf4ab76634b9-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/b95a1e9078b52560cd5ad0cbdefa9393-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/7fe5f3879c4188a314d4b4bdea095204-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/5d859618fb0259db8a4fbedb125735d8-large.jpg",
+      "https://images.pixieset.com/986039701/8af97ceec6bbb7be278bcf4ab76634b9-large.jpg",
+      "https://images.pixieset.com/986039701/b95a1e9078b52560cd5ad0cbdefa9393-large.jpg",
+      "https://images.pixieset.com/986039701/7fe5f3879c4188a314d4b4bdea095204-large.jpg"
     ],
     description: "Deuxieme modele roux, plus intense, avec une coupe elegante et moderne."
   },
@@ -72,10 +74,10 @@ const products = [
     id: "perruque-longue-miel-1",
     name: "Perruque longue miel 1",
     price: 189,
-    image: "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/bb945c43d08581e6560e4bb4d438bc37-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-large.jpg",
+      "https://images.pixieset.com/986039701/bb945c43d08581e6560e4bb4d438bc37-large.jpg"
     ],
     description: "Longueur miel lumineuse, finition glamour et rendu tres feminin."
   },
@@ -83,12 +85,12 @@ const products = [
     id: "perruque-longue-miel-2",
     name: "Perruque longue miel 2",
     price: 199,
-    image: "https://images.pixieset.com/986039701/0d1f1da2f0d42d013129a8821d42b2e5-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/0d1f1da2f0d42d013129a8821d42b2e5-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/0d1f1da2f0d42d013129a8821d42b2e5-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/53d187a21e13b5b387655206a7f46abe-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/a1a0f8cbebc1b8afbc672e360202ab07-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/1ebdedff3ea8f39cfdec511870dc51bf-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/0d1f1da2f0d42d013129a8821d42b2e5-large.jpg",
+      "https://images.pixieset.com/986039701/53d187a21e13b5b387655206a7f46abe-large.jpg",
+      "https://images.pixieset.com/986039701/a1a0f8cbebc1b8afbc672e360202ab07-large.jpg",
+      "https://images.pixieset.com/986039701/1ebdedff3ea8f39cfdec511870dc51bf-large.jpg"
     ],
     description: "Deuxieme modele long miel, volume souple et mouvement premium."
   },
@@ -96,11 +98,11 @@ const products = [
     id: "perruque-queue-de-cheval",
     name: "Perruque queue de cheval",
     price: 149,
-    image: "https://images.pixieset.com/986039701/cf8404ab0db46df6096412cb6fb1eacf-xxlarge.jpg",
+    image: "https://images.pixieset.com/986039701/cf8404ab0db46df6096412cb6fb1eacf-large.jpg",
     images: [
-      "https://images.pixieset.com/986039701/cf8404ab0db46df6096412cb6fb1eacf-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/17741ba39ca90ad2afb7daaee72e326b-xxlarge.jpg",
-      "https://images.pixieset.com/986039701/590f32cceb05740ae93eafa6c43924f2-xxlarge.jpg"
+      "https://images.pixieset.com/986039701/cf8404ab0db46df6096412cb6fb1eacf-large.jpg",
+      "https://images.pixieset.com/986039701/17741ba39ca90ad2afb7daaee72e326b-large.jpg",
+      "https://images.pixieset.com/986039701/590f32cceb05740ae93eafa6c43924f2-large.jpg"
     ],
     description: "Queue de cheval pratique, moderne et parfaite pour un look net et sophistique."
   },
@@ -174,19 +176,19 @@ const contactInfo = {
 
 const galleryImages = [
   {
-    src: "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-xxlarge.jpg",
+    src: "https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-medium.jpg",
     alt: "Perruque blonde LevanaWigs"
   },
   {
-    src: "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-xxlarge.jpg",
+    src: "https://images.pixieset.com/986039701/a67cb41787ac5c7a2ea1a88820f46942-medium.jpg",
     alt: "Perruque brune courte LevanaWigs"
   },
   {
-    src: "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-xxlarge.jpg",
+    src: "https://images.pixieset.com/986039701/0025f48868bf156eef7f7969f9a72f44-medium.jpg",
     alt: "Perruque courte miel LevanaWigs"
   },
   {
-    src: "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-xxlarge.jpg",
+    src: "https://images.pixieset.com/986039701/2d628a51aea5312511b2f2d8e48ad72b-medium.jpg",
     alt: "Perruque longue miel LevanaWigs"
   }
 ];
@@ -216,6 +218,22 @@ export default function Home() {
     () => cart.reduce((total, item) => total + item.price * item.quantity, 0),
     [cart]
   );
+
+  useEffect(() => {
+    const urls = new Set([
+      ...galleryImages.map((image) => image.src),
+      ...products
+        .filter((product) => product.id !== "levana-academy")
+        .slice(0, 6)
+        .map((product) => pixiesetSize(product.image, "large"))
+    ]);
+
+    urls.forEach((url) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = url;
+    });
+  }, []);
 
   const showToast = (message) => {
     setToast(message);
@@ -364,9 +382,13 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-card" aria-label="Perruque mise en avant">
-            <img
-              src="https://images.pixieset.com/986039701/19c938aa8fc7af39454be4e2584fe8a7-xxlarge.jpg"
+            <OptimizedImage
+              src={products[0].image}
               alt="Perruque blonde elegante LevanaWigs"
+              fill
+              priority
+              sizes="(max-width: 920px) 100vw, 560px"
+              displaySize="large"
             />
             <div className="floating-card">
               <span>Best seller</span>
@@ -387,7 +409,7 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="section" id="photos">
+        <section className="section photos-section" id="photos">
           <div className="section-heading">
             <p className="eyebrow">Photos</p>
             <h2>Inspiration et rendu naturel</h2>
@@ -396,11 +418,20 @@ export default function Home() {
               premium.
             </p>
           </div>
+          <p className="carousel-hint photos-carousel-hint">Glissez pour voir les looks</p>
           <div className="photo-mosaic" aria-label="Galerie inspiration">
             {galleryImages.map((image, index) => (
-              <figure key={image.src} className={`photo-tile photo-tile-${index + 1}`}>
+              <figure key={image.src} className="photo-tile">
                 <div className="photo-frame">
-                  <img src={image.src} alt={image.alt} loading={index === 0 ? "eager" : "lazy"} />
+                  <OptimizedImage
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    priority={index < 2}
+                    sizes="(max-width: 920px) 72vw, 50vw"
+                    fit="contain"
+                    displaySize="medium"
+                  />
                 </div>
                 {index === 0 ? <span className="photo-tag">Look du moment</span> : null}
               </figure>
@@ -418,7 +449,7 @@ export default function Home() {
           <div className="product-grid" aria-live="polite">
             {products
               .filter((product) => product.id !== "levana-academy")
-              .map((product) => (
+              .map((product, productIndex) => (
                 <article
                   className="product-card"
                   key={product.id}
@@ -433,7 +464,15 @@ export default function Home() {
                   }}
                 >
                   <div className="product-media">
-                    <img src={product.image} alt={product.name} />
+                    <OptimizedImage
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      fit="contain"
+                      priority={productIndex < 2}
+                      sizes="(max-width: 920px) 82vw, 360px"
+                      displaySize="large"
+                    />
                   </div>
                   <div className="product-info">
                     <div className="product-top">
@@ -453,7 +492,15 @@ export default function Home() {
                           }}
                           aria-label={`Voir ${product.name} photo ${index + 1}`}
                         >
-                          <img src={image} alt={`${product.name} photo ${index + 1}`} />
+                          <OptimizedImage
+                            src={image}
+                            alt={`${product.name} photo ${index + 1}`}
+                            width={120}
+                            height={120}
+                            fit="contain"
+                            sizes="80px"
+                            displaySize="medium"
+                          />
                         </button>
                       ))}
                     </div>
@@ -657,56 +704,73 @@ export default function Home() {
             >
               &times;
             </button>
-            <div className="modal-image-wrap">
-              <button
-                className="modal-nav prev"
-                type="button"
-                aria-label="Photo precedente"
-                onClick={showPreviousImage}
-              >
-                &lt;
-              </button>
-              <img
-                src={selectedProduct.images[selectedImageIndex]}
-                alt={`${selectedProduct.name} photo ${selectedImageIndex + 1}`}
-              />
-              <button
-                className="modal-nav next"
-                type="button"
-                aria-label="Photo suivante"
-                onClick={showNextImage}
-              >
-                &gt;
-              </button>
-            </div>
-            <div className="modal-details">
-              <div>
-                <p className="eyebrow">Galerie produit</p>
-                <h2>{selectedProduct.name}</h2>
-                <p>{selectedProduct.description}</p>
-              </div>
-              <strong>{formatPrice(selectedProduct.price)}</strong>
-            </div>
-            <div className="modal-thumbs" aria-label={`Toutes les photos ${selectedProduct.name}`}>
-              {selectedProduct.images.map((image, index) => (
+            <div className="modal-layout">
+              <div className="modal-image-wrap">
                 <button
-                  className={selectedImageIndex === index ? "active" : ""}
-                  key={image}
+                  className="modal-nav prev"
                   type="button"
-                  onClick={() => setSelectedImageIndex(index)}
-                  aria-label={`Afficher la photo ${index + 1}`}
+                  aria-label="Photo precedente"
+                  onClick={showPreviousImage}
                 >
-                  <img src={image} alt={`${selectedProduct.name} miniature ${index + 1}`} />
+                  &lt;
                 </button>
-              ))}
+                <OptimizedImage
+                  src={selectedProduct.images[selectedImageIndex]}
+                  alt={`${selectedProduct.name} photo ${selectedImageIndex + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 92vw, 560px"
+                  fit="contain"
+                  priority
+                  displaySize="xlarge"
+                />
+                <button
+                  className="modal-nav next"
+                  type="button"
+                  aria-label="Photo suivante"
+                  onClick={showNextImage}
+                >
+                  &gt;
+                </button>
+              </div>
+              <div className="modal-sidebar">
+                <div className="modal-details">
+                  <div>
+                    <p className="eyebrow">Galerie produit</p>
+                    <h2>{selectedProduct.name}</h2>
+                    <p>{selectedProduct.description}</p>
+                  </div>
+                  <strong>{formatPrice(selectedProduct.price)}</strong>
+                </div>
+                <div className="modal-thumbs" aria-label={`Toutes les photos ${selectedProduct.name}`}>
+                  {selectedProduct.images.map((image, index) => (
+                    <button
+                      className={selectedImageIndex === index ? "active" : ""}
+                      key={image}
+                      type="button"
+                      onClick={() => setSelectedImageIndex(index)}
+                      aria-label={`Afficher la photo ${index + 1}`}
+                    >
+                      <OptimizedImage
+                        src={image}
+                        alt={`${selectedProduct.name} miniature ${index + 1}`}
+                        width={96}
+                        height={96}
+                        fit="contain"
+                        sizes="72px"
+                        displaySize="medium"
+                      />
+                    </button>
+                  ))}
+                </div>
+                <button
+                  className="primary-link modal-cart-button"
+                  type="button"
+                  onClick={() => addToCart(selectedProduct.id)}
+                >
+                  Ajouter au panier
+                </button>
+              </div>
             </div>
-            <button
-              className="primary-link modal-cart-button"
-              type="button"
-              onClick={() => addToCart(selectedProduct.id)}
-            >
-              Ajouter au panier
-            </button>
           </div>
         </div>
       ) : null}
@@ -725,7 +789,14 @@ export default function Home() {
           <div className="cart-items">
             {cart.map((item) => (
               <article className="cart-item" key={item.id}>
-                <img src={item.image} alt={item.name} />
+                <OptimizedImage
+                  src={item.image}
+                  alt={item.name}
+                  width={120}
+                  height={150}
+                  sizes="120px"
+                  displaySize="medium"
+                />
                 <div>
                   <h3>{item.name}</h3>
                   <p>
